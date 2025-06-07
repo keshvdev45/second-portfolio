@@ -143,27 +143,43 @@ export const Navigation = () => {
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex space-x-8">
-              {navItems.map((item) => (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  className={`relative px-3 py-2 text-sm font-medium transition-colors ${
-                    location.pathname === item.path 
-                      ? 'text-green-400' 
-                      : 'text-gray-300 hover:text-green-400'
-                  }`}
+            <div className="hidden md:flex items-center space-x-6">
+              <div className="flex space-x-8">
+                {navItems.map((item) => (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    className={`relative px-3 py-2 text-sm font-medium transition-colors ${
+                      location.pathname === item.path 
+                        ? 'text-green-400' 
+                        : 'text-gray-300 hover:text-green-400'
+                    }`}
+                  >
+                    {item.label}
+                    {location.pathname === item.path && (
+                      <motion.div
+                        className="absolute bottom-0 left-0 right-0 h-0.5 bg-green-400"
+                        layoutId="nav-indicator"
+                        transition={{ type: "spring", bounce: 0.25, duration: 0.6 }}
+                      />
+                    )}
+                  </Link>
+                ))}
+              </div>
+              
+              {/* PWA Install Button */}
+              {showInstallButton && (
+                <motion.button
+                  onClick={handleInstallClick}
+                  className="flex items-center space-x-2 bg-green-500 hover:bg-green-600 text-black px-4 py-2 rounded-lg font-semibold transition-all duration-300 text-sm"
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  whileHover={{ scale: 1.05 }}
                 >
-                  {item.label}
-                  {location.pathname === item.path && (
-                    <motion.div
-                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-green-400"
-                      layoutId="nav-indicator"
-                      transition={{ type: "spring", bounce: 0.25, duration: 0.6 }}
-                    />
-                  )}
-                </Link>
-              ))}
+                  <Smartphone size={16} />
+                  <span>Install App</span>
+                </motion.button>
+              )}
             </div>
 
             {/* Mobile menu button */}
