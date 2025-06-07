@@ -24,7 +24,9 @@ import {
   Wifi,
   Database,
   Server,
-  Globe
+  Globe,
+  Download,
+  Smartphone
 } from 'lucide-react';
 
 // Utility function for scroll animations
