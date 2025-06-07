@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Keshav - The Hacker Dev</string>
-    <string name="title_activity_main">Keshav Portfolio</string>
-    <string name="package_name">com.keshav.portfolio</string>
-    <string name="custom_url_scheme">com.keshav.portfolio</string>
-    <string name="app_description">Portfolio of Keshav Kumar - Student | Engineer | Ethical Hacker</string>
+    <string name="app_name">Kehv</string>
+    <string name="title_activity_main">Kehv - The Hacker Dev</string>
+    <string name="package_name">com.kehv.portfolio</string>
+    <string name="custom_url_scheme">com.kehv.portfolio</string>
+    <string name="app_description">Kehv - Student | Engineer | Ethical Hacker Portfolio App</string>
 </resources>

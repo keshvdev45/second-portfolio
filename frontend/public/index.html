@@ -3,32 +3,38 @@
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=32&h=32&fit=crop&crop=center" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#000000" />
-    <meta name="description" content="Portfolio of Keshav Kumar - Student | Engineer | Ethical Hacker. I code like a poet, hack like a storm, and build like I was born in the shell." />
+    <meta name="description" content="Kehv - Student | Engineer | Ethical Hacker. I code like a poet, hack like a storm, and build like I was born in the shell." />
     
     <!-- PWA Meta Tags -->
     <link rel="apple-touch-icon" href="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=180&h=180&fit=crop&crop=center" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     
+    <!-- Mobile App Optimizations -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Kehv" />
+    
     <!-- SEO Meta Tags -->
-    <meta name="author" content="Keshav Kumar" />
-    <meta name="keywords" content="Keshav Kumar, portfolio, ethical hacking, web development, cybersecurity, student developer" />
+    <meta name="author" content="Kehv" />
+    <meta name="keywords" content="Kehv, portfolio, ethical hacking, web development, cybersecurity, student developer" />
     
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Keshav Kumar - The Hacker Dev" />
-    <meta property="og:description" content="Portfolio of Keshav Kumar - Student | Engineer | Ethical Hacker" />
+    <meta property="og:title" content="Kehv - The Hacker Dev" />
+    <meta property="og:description" content="Kehv - Student | Engineer | Ethical Hacker Portfolio App" />
     <meta property="og:image" content="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1200&h=630&fit=crop&crop=center" />
-    <meta property="og:url" content="https://keshav-portfolio.com" />
+    <meta property="og:url" content="https://kehv-portfolio.com" />
     <meta property="og:type" content="website" />
     
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Keshav Kumar - The Hacker Dev" />
-    <meta name="twitter:description" content="Portfolio of Keshav Kumar - Student | Engineer | Ethical Hacker" />
+    <meta name="twitter:title" content="Kehv - The Hacker Dev" />
+    <meta name="twitter:description" content="Kehv - Student | Engineer | Ethical Hacker Portfolio App" />
     <meta name="twitter:image" content="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1200&h=630&fit=crop&crop=center" />
     
-    <title>Keshav Kumar - The Hacker Dev</title>
+    <title>Kehv - The Hacker Dev</title>
     
     <style>
       /* Loading screen styles */
@@ -51,6 +57,7 @@
         font-family: 'Courier New', monospace;
         font-size: 1.5rem;
         animation: pulse 1.5s infinite;
+        text-align: center;
       }
       
       @keyframes pulse {
@@ -66,6 +73,23 @@
         0%, 50% { opacity: 1; }
         51%, 100% { opacity: 0; }
       }
+
+      /* Mobile optimizations */
+      body {
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior: none;
+      }
+      
+      /* Safe area handling for mobile */
+      .safe-area-top {
+        padding-top: env(safe-area-inset-top);
+      }
+      
+      .safe-area-bottom {
+        padding-bottom: env(safe-area-inset-bottom);
+      }
     </style>
   </head>
   <body>
@@ -74,13 +98,14 @@
     <!-- Loading Screen -->
     <div id="loading-screen">
       <div class="loading-text">
-        Initializing Keshav.exe<span class="cursor">_</span>
+        Initializing Kehv.exe<span class="cursor">_</span>
+        <br><small style="font-size: 0.8rem; margin-top: 10px; display: block;">Loading Mobile App...</small>
       </div>
     </div>
     
     <div id="root"></div>
     
-    <!-- PWA Installation Script -->
+    <!-- Mobile App Scripts -->
     <script>
       // Remove loading screen once app loads
       window.addEventListener('load', () => {
@@ -92,7 +117,7 @@
               loadingScreen.style.display = 'none';
             }, 500);
           }
-        }, 1500);
+        }, 2000);
       });
       
       // Register service worker
@@ -114,6 +139,28 @@
         e.preventDefault();
         deferredPrompt = e;
         console.log('PWA install prompt available');
+      });
+
+      // Mobile app optimizations
+      document.addEventListener('DOMContentLoaded', function() {
+        // Prevent zoom on input focus (iOS)
+        const inputs = document.querySelectorAll('input, textarea, select');
+        inputs.forEach(input => {
+          input.addEventListener('focus', function() {
+            document.querySelector('meta[name=viewport]').setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover');
+          });
+          input.addEventListener('blur', function() {
+            document.querySelector('meta[name=viewport]').setAttribute('content', 'width=device-width, initial-scale=1, viewport-fit=cover');
+          });
+        });
+
+        // Handle back button for mobile app
+        if (window.history && window.history.pushState) {
+          window.addEventListener('popstate', function(event) {
+            // Handle back navigation in mobile app
+            console.log('Back button pressed');
+          });
+        }
       });
     </script>
   </body>

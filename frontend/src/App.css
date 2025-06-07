@@ -3,11 +3,35 @@
   background: #000;
   color: #fff;
   overflow-x: hidden;
+  min-height: 100vh;
+  min-height: 100dvh; /* Dynamic viewport height for mobile */
+}
+
+/* Mobile-first responsive design */
+* {
+  box-sizing: border-box;
+}
+
+/* Safe area handling for mobile devices */
+.safe-area-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.safe-area-left {
+  padding-left: env(safe-area-inset-left);
+}
+
+.safe-area-right {
+  padding-right: env(safe-area-inset-right);
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -16,7 +40,7 @@
 
 ::-webkit-scrollbar-thumb {
   background: #22c55e;
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -32,6 +56,22 @@ html {
 ::selection {
   background: #22c55e;
   color: #000;
+}
+
+/* Mobile touch optimizations */
+button, a, input, textarea {
+  -webkit-tap-highlight-color: rgba(34, 197, 94, 0.2);
+  touch-action: manipulation;
+}
+
+/* Prevent text selection on mobile */
+.no-select {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
 }
 
 /* Cyber grid animation */
@@ -83,14 +123,22 @@ html {
   text-shadow: 0 0 10px #22c55e, 0 0 20px #22c55e, 0 0 30px #22c55e;
 }
 
-/* Card hover effects */
+/* Card hover effects - optimized for mobile */
 .card-hover {
   transition: all 0.3s ease;
 }
 
 .card-hover:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(34, 197, 94, 0.1);
+  transform: translateY(-4px);
+  box-shadow: 0 15px 30px rgba(34, 197, 94, 0.1);
+}
+
+/* Mobile-specific card interactions */
+@media (hover: none) and (pointer: coarse) {
+  .card-hover:active {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(34, 197, 94, 0.1);
+  }
 }
 
 /* Matrix rain effect background */
@@ -117,7 +165,7 @@ html {
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
@@ -125,11 +173,11 @@ html {
   }
 }
 
-/* Custom button styles */
+/* Custom button styles - mobile optimized */
 .btn-cyber {
   background: linear-gradient(45deg, #22c55e, #16a34a);
   border: none;
-  padding: 12px 24px;
+  padding: 14px 28px;
   border-radius: 8px;
   color: #000;
   font-weight: 600;
@@ -138,6 +186,8 @@ html {
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
+  min-height: 48px; /* Minimum touch target size */
+  min-width: 48px;
 }
 
 .btn-cyber::before {
@@ -170,14 +220,16 @@ html {
   100% { background-position: 0% 50%; }
 }
 
-/* Form styling */
+/* Form styling - mobile optimized */
 .form-input {
   background: rgba(17, 24, 39, 0.8);
   border: 1px solid #374151;
   border-radius: 8px;
-  padding: 12px 16px;
+  padding: 16px;
   color: #fff;
   transition: all 0.3s ease;
+  font-size: 16px; /* Prevent zoom on iOS */
+  min-height: 48px;
 }
 
 .form-input:focus {
@@ -189,11 +241,32 @@ html {
 /* Mobile optimizations */
 @media (max-width: 768px) {
   .hero-text {
-    font-size: 3rem;
+    font-size: 2.5rem;
   }
   
   .section-padding {
-    padding: 2rem 1rem;
+    padding: 1.5rem 1rem;
+  }
+  
+  /* Larger touch targets for mobile */
+  button, a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Better spacing for mobile */
+  .mobile-spacing {
+    margin-bottom: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-text {
+    font-size: 2rem;
+  }
+  
+  .section-padding {
+    padding: 1rem 0.75rem;
   }
 }
 
@@ -220,4 +293,36 @@ input:focus,
 textarea:focus {
   outline: 2px solid #22c55e;
   outline-offset: 2px;
+}
+
+/* Mobile navigation optimizations */
+.mobile-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(34, 197, 94, 0.2);
+  padding: env(safe-area-inset-bottom) 0 0 0;
+  z-index: 1000;
+}
+
+/* Landscape mode optimizations */
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero-text {
+    font-size: 2rem;
+  }
+  
+  .section-padding {
+    padding: 1rem;
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .crisp-edges {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
 }
